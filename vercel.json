@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm --prefix web ci && npm --prefix web run build -- --outDir ../public --emptyOutDir"
+  "buildCommand": "npm run build:server && npm --prefix web ci && npm --prefix web run build -- --outDir ../public --emptyOutDir"
 }

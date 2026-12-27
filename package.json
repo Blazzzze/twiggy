@@ -8,11 +8,11 @@
     "node": ">=22.9"
   },
   "scripts": {
-    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "dev:web": "npm --prefix web run dev",
     "build": "tsc -p tsconfig.json && npm --prefix web ci && npm --prefix web run build",
     "build:server": "tsc -p tsconfig.json",
-    "start": "node --env-file-if-exists=.env dist/src/index.js",
+    "start": "node --env-file-if-exists=.env dist/src/main.js",
     "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",

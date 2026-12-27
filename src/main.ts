@@ -1,7 +1,7 @@
 /**
  * Entry point. Two ways to run:
  *  - `npm start` / Docker: a long-lived server that listens on PORT and runs the order simulator.
- *  - Vercel: the platform imports this file and serves the exported app. No listen(), no
+ *  - Vercel: `server.js` re-exports the compiled app and the platform serves it. No listen(), no
  *    background timer (order status is derived from the timeline on every read anyway).
  */
 import express from "express";

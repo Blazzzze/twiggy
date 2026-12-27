@@ -251,7 +251,7 @@ Anything that runs a Dockerfile works the same way (Railway, Fly.io, Cloud Run):
 
 ### Vercel
 
-`src/index.ts` exports the Express app, which Vercel detects; `vercel.json` builds the web app into `public/`, which Vercel serves from its CDN.
+`vercel.json` compiles the server with `tsc` and builds the web app into `public/`, which Vercel serves from its CDN. Vercel's entry is `server.js`, which only re-exports the compiled Express app from `dist/src/main.js`, so Vercel never runs its own TypeScript step (it cannot resolve `@types/node` with TypeScript 7).
 
 1. Create a Neon database (Vercel dashboard → Storage, or neon.tech) and copy its connection string.
 2. Seed it once from your machine: put that string in `.env` as `DATABASE_URL`, then run `npm run seed`.
