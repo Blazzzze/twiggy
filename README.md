@@ -8,7 +8,7 @@ Twiggy is a food delivery app in 6 Indian cities. This repo is three pieces that
 2. **Twiggy MCP server**: remote (Streamable HTTP) at `/mcp`, bearer token per user, typed tools.
 3. **Genie**: Twiggy's own web chat agent. It uses the *same* MCP tools as external assistants, with streaming replies, a visible tool-call trace, a live cart and live order tracking.
 
-> **Live demo:** _add your deployed URL here_ · **MCP endpoint:** `<url>/mcp` · **Test token:** `POST <url>/api/eval/token`
+> **Live demo:** https://twiggy-ten-rosy.vercel.app · **MCP endpoint:** `https://twiggy-ten-rosy.vercel.app/mcp` · **Test token:** `POST https://twiggy-ten-rosy.vercel.app/api/eval/token`
 
 The rule the whole design follows: **the model proposes, the server decides.** Diet, allergens, budget, closed restaurants and order confirmation are enforced in code on the server, so they hold for Genie and for any third-party assistant, even one that has been prompt-injected.
 
@@ -44,6 +44,16 @@ For development, run `npm run dev` (API on :8787, reloads on save) and `npm run 
 No API key yet? `npm run mock-llm` starts a small rule-based stand-in for the model; point `LLM_BASE_URL` at it (the command prints the exact line). It is good enough to click through the UI, not to judge the agent.
 
 The dataset in `data/` is loaded into the database on first boot, with ids unchanged (`R001`…`R120`, `D0001`…`D3000`). `npm run seed` re-imports it.
+
+## Test logins
+
+No shared password is needed:
+
+| Way in | How |
+| --- | --- |
+| **One-click demo profiles** (web app) | On the sign-in page, click one of: *Vegetarian, peanut allergy · Bengaluru* (₹500 budget), *Jain, gluten free · Mumbai* (₹400), *Non-veg, shellfish allergy · Chennai* (₹600). Each click creates a fresh, isolated user with that profile and logs straight in. |
+| **Email and password** (web app) | **Sign up** takes about ten seconds; then use **Log in** with the same details. Set address, diet, allergens and budget from the profile chips in the top bar. |
+| **MCP / API token** | `POST /api/eval/token` with a profile (below). The token works for `/mcp`, the REST API and the web app. A signed-in user can also copy a ready-made MCP config from their profile. |
 
 ## Getting a test token
 
@@ -270,6 +280,19 @@ npm run typecheck
 ```
 
 Each test file boots the real app on a random port with an in-memory Postgres and talks to it over HTTP: the MCP tests use the official MCP client over Streamable HTTP, and the agent tests use a scripted OpenAI-compatible server. The same suite passes against a real Postgres server when `DATABASE_URL` is set.
+
+## AI usage log
+
+AI tools were used while building this project. Every change was reviewed, tested (`npm test`, the evals) and checked in the running app before it was kept.
+
+| Tool | What it was used for |
+| --- | --- |
+| _Initial build: fill in the tools you used_ | _e.g. scaffolding, MCP tools, Genie runtime, guardrails, evals, web app_ |
+| Claude Code (Claude Opus 5.5) | Reviewed the project against the brief and ran the tests, evals and a live MCP client end to end. |
+| Claude Code (Claude Opus 5.5) | Added the remembered spending limit (`src/agent/limit.ts`, wired into `src/agent/genie.ts`) and its tests, after a test run where "under 300" followed by "make it two" produced a ₹544 order. A manual run then showed that letting a bare "yes" lift the limit was wrong, so only explicit words change it now. |
+| Claude Code (Claude Opus 5.5) | Prepared the Vercel deployment: `server.js` entry over precompiled JavaScript, `vercel.json`, the committed `public/` build and the `/` redirect, each fixing a failure seen in a real deploy. |
+
+Commits made with AI help carry a `Co-Authored-By` line.
 
 ## Layout
 
