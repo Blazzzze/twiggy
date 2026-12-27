@@ -287,7 +287,7 @@ AI tools were used while building this project. Every change was reviewed, teste
 
 | Tool | What it was used for |
 | --- | --- |
-| _Initial build: fill in the tools you used_ | _e.g. scaffolding, MCP tools, Genie runtime, guardrails, evals, web app_ |
+| Claude and ChatGPT / Codex | Initial build: AI wrote most of the code (commerce API, MCP server and tools, Genie runtime, guardrails, evals, tests and web app). I directed the design, reviewed the code and tested it. |
 | Claude Code (Claude Opus 5.5) | Reviewed the project against the brief and ran the tests, evals and a live MCP client end to end. |
 | Claude Code (Claude Opus 5.5) | Added the remembered spending limit (`src/agent/limit.ts`, wired into `src/agent/genie.ts`) and its tests, after a test run where "under 300" followed by "make it two" produced a ₹544 order. A manual run then showed that letting a bare "yes" lift the limit was wrong, so only explicit words change it now. |
 | Claude Code (Claude Opus 5.5) | Prepared the Vercel deployment: `server.js` entry over precompiled JavaScript, `vercel.json`, the committed `public/` build and the `/` redirect, each fixing a failure seen in a real deploy. |
