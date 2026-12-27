@@ -1,0 +1,11 @@
+node_modules/
+dist/
+web/dist/
+.data/
+.env
+*.log
+.DS_Store
+evals/results/latest.json
+evals/results/mock.json
+public/
+.vercel/
