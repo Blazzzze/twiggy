@@ -253,6 +253,8 @@ Anything that runs a Dockerfile works the same way (Railway, Fly.io, Cloud Run):
 
 `vercel.json` compiles the server with `tsc` and builds the web app into `public/`, which Vercel serves from its CDN. Vercel's entry is `server.js`, which only re-exports the compiled Express app from `dist/src/main.js`, so Vercel never runs its own TypeScript step (it cannot resolve `@types/node` with TypeScript 7).
 
+The built web app is committed in `public/`, because Vercel serves only a `public/` folder that is in the repo, not one created during the build. After changing anything in `web/`, rebuild it before pushing: `npm --prefix web run build -- --outDir ../public --emptyOutDir`.
+
 1. Create a Neon database (Vercel dashboard → Storage, or neon.tech) and copy its connection string.
 2. Seed it once from your machine: put that string in `.env` as `DATABASE_URL`, then run `npm run seed`.
 3. Import the repo in Vercel and set the environment variables `DATABASE_URL`, `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`. Leave the build settings alone.
