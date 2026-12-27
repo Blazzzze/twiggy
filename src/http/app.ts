@@ -211,6 +211,9 @@ export function createApp() {
   if (fs.existsSync(path.join(webDir, "index.html"))) {
     app.use(express.static(webDir, { maxAge: "1h", index: "index.html" }));
     app.get(/^\/(?!api\/|mcp|healthz).*/, (_req, res) => res.sendFile(path.join(webDir, "index.html")));
+  } else if (process.env.VERCEL) {
+    // On Vercel the web app is served by the CDN from public/, but "/" still reaches this function.
+    app.get("/", (_req, res) => res.redirect(302, "/index.html"));
   } else {
     app.get("/", (_req, res) => res.type("text/plain").send("Twiggy Genie API is running. Build the web app with `npm run build`. MCP endpoint: POST /mcp"));
   }
